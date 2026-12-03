@@ -80,7 +80,7 @@ Stack, hosting, and pattern are proposals for the team to review before coding.
 - **Current work:** [Local staff queue prototype](repair_queue.py) and [automated tests](test_repair_queue.py). [Starter revision and tests](https://github.com/ab2855/IS218_GroupCustomer/commit/993f83921eb04608d9bd272c8f9bb088d065609c).
 - **Real classmate review, issue, resulting change, and retest:** Pending.
 - **Changed:** Added an AI-assisted local Python and SQLite prototype for the staff queue. It saves and lists fictional inquiries and enforces status changes.
-- **Checked:** Codex ran `python -m unittest -v` locally with Python 3.12.5. All 3 tests passed. They cover data and status across separate program runs, invalid transitions, and input boundaries.
+- **Checked:** See the First Working Slice below for the latest local test results.
 - **Next:** Ashlee runs the checks and reviews the code, then coordinates with Olu to connect the staff intake form. Phone and keyboard form checks and CI are pending.
 
 ## Run the starter locally
@@ -98,3 +98,44 @@ python -m unittest -v
 ```
 
 The first attempt to mark the inquiry Completed should fail because it is still Pending review. The starter uses a command-line queue and Python's built-in SQLite and unittest modules so it can run without installing packages. The browser interface, hosted access, and Olu's staff intake form are pending. Keep demo database files local.
+
+## First Working Slice
+
+- **App:** [Local command-line staff queue](repair_queue.py)
+- **Repository:** [IS218_GroupCustomer](https://github.com/ab2855/IS218_GroupCustomer)
+- **Relevant check:** [Automated staff entry, queue, invalid input, and restart test](test_repair_queue.py)
+
+**Changed:** The local queue accepts staff-entered fictional inquiries and displays saved records.  
+**Checked:** Codex ran `python -m unittest -v` locally. All four tests passed.  
+**Next:** Ashlee and Olu review each other's work, connect the staff form, and have a real classmate try intake and review.
+
+### Try the slice
+
+Use an unused SQLite filename. Run each command from the repository root. Each command starts a fresh process.
+
+```text
+python repair_queue.py --db slice-demo.sqlite3 add "Rider Q" city "Loose chain" --preferred-day Friday
+python repair_queue.py --db slice-demo.sqlite3 list
+python repair_queue.py --db slice-demo.sqlite3 add "Rider R" city " "
+python repair_queue.py --db slice-demo.sqlite3 list
+python -m unittest -v
+```
+
+| Check | Observed in the automated run |
+| --- | --- |
+| Enter a valid request and find it | Rider Q appeared with the saved problem, requested day, and Pending review status. |
+| Try an invalid entry | The whitespace-only problem was rejected. |
+| Restart and check the queue | A fresh process displayed the same queue, including Rider Q and no Rider R. |
+
+### Design pattern and contributions
+
+Codex tried a table-driven approach for status changes and compared it with an if/else version. Both returned the same answer for all 16 pairs of existing and requested statuses. The prototype uses the table so allowed changes are visible in one place.
+
+| Part | Team owner | Assigned reviewer | Work and checks so far |
+| --- | --- | --- | --- |
+| Repair queue and storage | Ashlee | Olu | Codex built and locally tested the CLI starter. Ashlee's personal build or check and Olu's review are pending confirmation. |
+| Staff intake form | Olu | Ashlee | Form implementation and review are pending confirmation. The command-line entry command supports this checkpoint's local test. |
+
+**Simulated customer input (Maya Chen, paraphrased):** Staff need one queue to review requests and communicate an accurate status.
+
+**Real classmate review:** Pending. Ask a classmate to enter a fictional city-bike repair request, find it in the queue, and describe where they got confused. Record the actual result and link the issue here when available.
