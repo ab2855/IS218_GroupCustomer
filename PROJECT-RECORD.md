@@ -77,8 +77,24 @@ Stack, hosting, and pattern are proposals for the team to review before coding.
 - **AI review:** AI helped compare scope and draft four stories from the kit. The team chose Option A and confirmed the four stories. Review the proposed technical plan before asking for code.
 - **Peer task:** Ask a real classmate to enter a city-bike inquiry and find it in the repair list without coaching. Record what confused them in a GitHub issue. Reply with the team's decision to act, investigate, defer, or decline. Link any resulting change and check, then ask the classmate to retry before closing an issue that received a change.
 - **Repository:** [IS218_GroupCustomer](https://github.com/ab2855/IS218_GroupCustomer)
-- **App or current work link:** Pending first working version.
-- **Peer issue, change, checks, and retest links:** Pending.
-- **Changed:** Chose staff intake, confirmed four stories, and assigned owners and reviewers.
-- **Checked:** The team reviewed the scope and confirmed the stories. Code checks are pending.
-- **Next:** Review the technical proposals together and build the smallest slice that saves a valid inquiry and shows it in the queue.
+- **Current work:** [Local staff queue prototype](repair_queue.py) and [automated tests](test_repair_queue.py). [Starter revision and tests](https://github.com/ab2855/IS218_GroupCustomer/commit/993f83921eb04608d9bd272c8f9bb088d065609c).
+- **Real classmate review, issue, resulting change, and retest:** Pending.
+- **Changed:** Added an AI-assisted local Python and SQLite prototype for the staff queue. It saves and lists fictional inquiries and enforces status changes.
+- **Checked:** Codex ran `python -m unittest -v` locally with Python 3.12.5. All 3 tests passed. They cover data and status across separate program runs, invalid transitions, and input boundaries.
+- **Next:** Ashlee runs the checks and reviews the code, then coordinates with Olu to connect the staff intake form. Phone and keyboard form checks and CI are pending.
+
+## Run the starter locally
+
+From the repository root with Python 3, run these commands against a fresh demo database. Replace `1` with the ID printed by the demo command if reusing a database.
+
+```sh
+python repair_queue.py --db demo.sqlite3 demo
+python repair_queue.py --db demo.sqlite3 list
+python repair_queue.py --db demo.sqlite3 status 1 Completed
+python repair_queue.py --db demo.sqlite3 status 1 Accepted
+python repair_queue.py --db demo.sqlite3 status 1 Completed
+python repair_queue.py --db demo.sqlite3 list
+python -m unittest -v
+```
+
+The first attempt to mark the inquiry Completed should fail because it is still Pending review. The starter uses a command-line queue and Python's built-in SQLite and unittest modules so it can run without installing packages. The browser interface, hosted access, and Olu's staff intake form are pending. Keep demo database files local.
