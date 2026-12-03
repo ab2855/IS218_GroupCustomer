@@ -22,6 +22,24 @@ class StaffQueueTests(unittest.TestCase):
             text=True,
         )
 
+    def test_staff_entry_rejects_blank_and_survives_restart(self):
+        created = self.run_queue(
+            "add", "Rider Q", "city", "Loose chain", "--preferred-day", "Friday"
+        )
+        self.assertEqual(created.returncode, 0, created.stderr)
+        self.assertIn("Inquiry #1: Pending review", created.stdout)
+        queue = self.run_queue("list")
+        self.assertEqual(queue.returncode, 0, queue.stderr)
+        self.assertIn("#1 | Pending review | Rider Q | city | Loose chain", queue.stdout)
+        self.assertIn("Requested day: Friday", queue.stdout)
+
+        invalid = self.run_queue("add", "Rider R", "city", " ")
+        self.assertEqual(invalid.returncode, 1)
+        self.assertIn("problem description", invalid.stderr)
+        reopened = self.run_queue("list")
+        self.assertEqual(reopened.returncode, 0, reopened.stderr)
+        self.assertEqual(reopened.stdout, queue.stdout)
+
     def test_workflow_persists_across_processes(self):
         self.assertEqual(self.run_queue("demo").returncode, 0)
         pending = self.run_queue("list")
