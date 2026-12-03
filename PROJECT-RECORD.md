@@ -1,0 +1,84 @@
+# Bench & Bolt | Shared project record
+
+## Review 1 · Plan
+
+**Team:** Ashlee and Olu  
+**Scenario:** Bench & Bolt, a fictional neighborhood bike repair shop  
+**Simulated customer feedback — Maya Chen (paraphrased):** Repair inquiries arrive on paper and in messages. The shop needs one queue to review them and give riders an accurate status.
+
+| Option | Who enters inquiries | Tradeoff |
+| --- | --- | --- |
+| A · Staff intake (chosen) | Shop coordinator | One staff workflow and one interface. Staff enter each request. |
+| B · Rider intake | Riders submit a separate form | Riders can submit directly. A public form and a tested permission boundary add work. |
+
+We chose A because it is easier to build and better serves the shop workers who need to enter and manage repair inquiries. Scope covers staff intake, review, status updates, and saved inquiry details. Rider self-service, appointment booking, payments, quotes, inventory, and automated messages are outside this version.
+
+Customer agreements will be linked in the team's single `customer-kit/CUSTOMER-NOTES.md` once it is added.
+
+## Stories in build order
+
+The team confirmed these four stories. Checks below are planned.
+
+| Story | Expected result | What comes first | Owner | Reviewer |
+| --- | --- | --- | --- | --- |
+| 1. Enter a repair inquiry as staff | Valid input saves a new ID with **Pending review**. Blank, unsupported, or overlong input creates no record. | Define the fields and storage interface together. | Olu | Ashlee |
+| 2. Find a saved inquiry as staff | Queue shows the saved ID, details, and status after an app restart. | Story 1 saves a record. | Ashlee | Olu |
+| 3. Decide on a repair as staff | Staff can accept or decline a pending request and complete an accepted one. A direct invalid transition leaves saved data unchanged. | Story 2 can load the saved inquiry. | Ashlee | Olu |
+| 4. Check the status and next step as staff | Queue and details show the same saved status. The preferred day is labeled as a request. | Stories 2 and 3 provide the saved record and updated status. | Ashlee | Olu |
+
+Both teammates design the shared fields and how the form connects to storage. Olu builds and checks the form and validation. Ashlee builds and checks storage, the queue, and status changes. Each reviews the other teammate's work.
+
+## Data and status rules
+
+Save a generated inquiry ID, fictional rider label, bike type (`city`, `road`, or `other`), problem description (1–240 nonblank characters), optional preferred-day text (up to 40 characters), current status, and creation order.
+
+- **Pending review → Accepted or Declined**
+- **Accepted → Completed**
+- **Declined and Completed** are final.
+- **Accepted** means the shop agreed to take the job. The preferred day records the rider's preference.
+
+## Proposed technical plan
+
+**Architecture:** Staff form → validation → workflow rules → persistent storage. The queue and details both read the stored record.
+
+| Part | Responsibility |
+| --- | --- |
+| Form, queue, and details | Collect input, display errors, and show saved information and permitted actions. |
+| Validation | Check the required fields, valid bike types, and text length limits. |
+| Workflow | Assign the initial status and enforce allowed status changes. |
+| Storage | Save and reload inquiries, including after restart. |
+
+Each part has one main responsibility. For the pattern comparison, try a State pattern against a small transition table using the same valid and invalid status tests. Compare readability and how much code each needs before choosing.
+
+| Candidate | Tools and cost | Hosting and privacy |
+| --- | --- | --- |
+| Local staff app | Candidate stack is Python, Flask, and SQLite. The tools are free and the prototype needs no hosting fee. | Run locally for a trusted coordinator using fictional records. |
+| Hosted staff app | Could use the same web framework with persistent storage. Hosting cost depends on the provider and plan. | A publicly reachable version requires tested server-side coordinator permissions and protection for the private queue. |
+
+Stack, hosting, and pattern are proposals for the team to review before coding.
+
+## Planned checks
+
+| Level | Planned checks |
+| --- | --- |
+| Unit | Accept a city bike with a 240-character description and reject 241 characters, whitespace-only text, and an unknown bike type. Check the 40-character preferred-day limit. Test allowed and rejected status transitions. |
+| Integration | Save a fictional inquiry and load it from the queue and detail views. Reject a direct Pending review → Completed attempt and verify the stored record is unchanged. |
+| End-to-end | Create a city-bike inquiry for Rider A with a loose chain. Find it, accept it, complete it, restart the app, and confirm the saved details and status match. Try submitting a blank description. |
+
+**If the Python stack is chosen:** Run `python -m pytest`, `python -m ruff check .`, and `python -m ruff format --check .` locally and in CI on pushes and pull requests once configured. Ruff checks common mistakes without running the app. Fix reported issues, rerun the failed command, and verify CI passes. Run phone, keyboard, and classmate checks manually. Commands and CI are proposals pending setup and verification.
+
+- **Phone:** Complete intake and find the saved inquiry at a narrow phone width.
+- **Keyboard:** Complete intake using Tab, Shift+Tab, and Enter. Check focus visibility and whether errors are easy to find.
+- **Privacy:** Use fictional rider labels and repair details. Keep real names and contact details out of test records.
+- **Measure:** Use a stopwatch to record the seconds a classmate takes to enter and locate a valid inquiry. Record where they hesitate.
+
+## Review and evidence
+
+- **AI review:** AI helped compare scope and draft four stories from the kit. The team chose Option A and confirmed the four stories. Review the proposed technical plan before asking for code.
+- **Peer task:** Ask a real classmate to enter a city-bike inquiry and find it in the repair list without coaching. Record what confused them in a GitHub issue. Reply with the team's decision to act, investigate, defer, or decline. Link any resulting change and check, then ask the classmate to retry before closing an issue that received a change.
+- **Repository:** [IS218_GroupCustomer](https://github.com/ab2855/IS218_GroupCustomer)
+- **App or current work link:** Pending first working version.
+- **Peer issue, change, checks, and retest links:** Pending.
+- **Changed:** Chose staff intake, confirmed four stories, and assigned owners and reviewers.
+- **Checked:** The team reviewed the scope and confirmed the stories. Code checks are pending.
+- **Next:** Review the technical proposals together and build the smallest slice that saves a valid inquiry and shows it in the queue.
