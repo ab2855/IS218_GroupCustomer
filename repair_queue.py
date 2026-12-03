@@ -86,6 +86,11 @@ def main():
     parser.add_argument("--db", default="bench-and-bolt.sqlite3", help="SQLite file")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("demo", help="Add one fictional inquiry for testing")
+    add = commands.add_parser("add", help="Enter a fictional repair inquiry")
+    add.add_argument("rider")
+    add.add_argument("bike_type", choices=BIKE_TYPES)
+    add.add_argument("problem")
+    add.add_argument("--preferred-day", default="")
     commands.add_parser("list", help="Show saved inquiries")
     status = commands.add_parser("status", help="Update a saved inquiry")
     status.add_argument("id", type=int)
@@ -96,6 +101,12 @@ def main():
         with closing(open_database(options.db)) as database:
             if options.command == "demo":
                 inquiry_id = create_inquiry(database, "Rider A", "city", "Loose chain", "Friday")
+                print(f"Inquiry #{inquiry_id}: Pending review")
+            elif options.command == "add":
+                inquiry_id = create_inquiry(
+                    database, options.rider, options.bike_type,
+                    options.problem, options.preferred_day,
+                )
                 print(f"Inquiry #{inquiry_id}: Pending review")
             elif options.command == "list":
                 inquiries = list_inquiries(database)
