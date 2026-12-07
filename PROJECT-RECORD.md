@@ -139,3 +139,42 @@ Codex tried a table-driven approach for status changes and compared it with an i
 **Simulated customer input (Maya Chen, paraphrased):** Staff need one queue to review requests and communicate an accurate status.
 
 **Real classmate review:** Pending. Ask a classmate to enter a fictional city-bike repair request, find it in the queue, and describe where they got confused. Record the actual result and link the issue here when available.
+
+## Integrated Build
+
+[Local app](repair_queue.py) · [Repository](https://github.com/ab2855/IS218_GroupCustomer) · [Tested revision and workflow test](https://github.com/ab2855/IS218_GroupCustomer/blob/4ba2bf4e3eb1a108529d2d87dae81a5379d761b8/test_repair_queue.py)
+
+- **Changed** — Added a `show` command so staff can read a saved inquiry and its next step. Accepted inquiries direct staff to arrange a time, and completed inquiries direct them to check about pickup. The requested day is labeled as a preference.
+- **Checked** — Codex ran `python -m unittest -v` locally. All four tests passed. A fictional request was saved and listed as Pending review. A direct attempt to complete it was rejected and left the queue unchanged. The request then moved through Accepted and Completed. A fresh process retrieved the same completed handoff and queue status from SQLite.
+- **Next** — Confirm Olu's intake work, cross-check the integrated workflow, and record a real classmate's observations.
+
+### Run the workflow
+
+Use Python 3 in the repository folder. Choose a new database filename or use the ID printed when you add the inquiry. Each command starts a separate process.
+
+```text
+python repair_queue.py --db integrated-demo.sqlite3 add "Rider A" city "Loose chain" --preferred-day Friday
+python repair_queue.py --db integrated-demo.sqlite3 list
+python repair_queue.py --db integrated-demo.sqlite3 status 1 Completed
+python repair_queue.py --db integrated-demo.sqlite3 status 1 Accepted
+python repair_queue.py --db integrated-demo.sqlite3 show 1
+python repair_queue.py --db integrated-demo.sqlite3 status 1 Completed
+python repair_queue.py --db integrated-demo.sqlite3 show 1
+python repair_queue.py --db integrated-demo.sqlite3 list
+python -m unittest -v
+```
+
+The first attempt to mark the request Completed should be rejected. Use the final `show` and `list` outputs to compare the handoff with the queue.
+
+### Customer change and reviews
+
+**Simulated customer change from the Bench & Bolt kit** — Maya asks for a **Needs follow-up** flag so staff can find pending inquiries that need more information. The flag would be editable while Pending review and read-only afterward.
+
+**Proposed deferral for team review** — Keep the checkpoint focused on the original workflow and teammate testing. The flag needs an additional storage field and checks for persistence and when editing is allowed. Team decision and customer review are pending.
+
+| Review | Evidence |
+| --- | --- |
+| Teammate check | Olu is assigned to review Ashlee's queue and handoff. Ashlee is assigned to review Olu's intake form. Both checks are pending confirmation. |
+| Real classmate | Pending. Ask them to enter a fictional inquiry, find it in the queue, and use the handoff to explain what the rider should do next. Record their actual observations and link the issue or check. |
+
+This revision runs locally from the command line. Codex assisted with the handoff and automated checks. Each teammate records what they personally built or checked.
