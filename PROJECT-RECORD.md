@@ -1,6 +1,6 @@
 # Bench & Bolt | Shared project record
 
-**Latest implementation — December 7:** [Pull request #2](https://github.com/ab2855/IS218_GroupCustomer/pull/2) publishes the connected staff app while preserving the latest CLI handoff and recorded team evidence. [Fork CI](https://github.com/oa356/IS218_GroupCustomer/actions/runs/47877154763) passed on Ubuntu and Windows for implementation commit `3b06d75`. Repository-owner review/merge, live browser checks, and actual classmate feedback remain pending.
+**Latest implementation — December 7:** [Pull request #2](https://github.com/ab2855/IS218_GroupCustomer/pull/2) publishes the connected staff app while preserving the latest CLI handoff and recorded team evidence. [Fork CI](https://github.com/oa356/IS218_GroupCustomer/actions/runs/47879067193) passed on Ubuntu and Windows for code commit `3a872ce`; later documentation changes require their own CI result. Repository-owner review/merge, live browser checks, and actual classmate feedback remain pending.
 
 ## Review 1 · Plan
 
@@ -67,7 +67,7 @@ The initial plan compared local and hosted options. The implementation now uses 
 | Integration | Save a fictional inquiry and load it from the queue and detail views. Reject a direct Pending review → Completed attempt and verify the stored record is unchanged. |
 | End-to-end | Create a city-bike inquiry for Rider A with a loose chain. Find it, accept it, complete it, restart the app, and confirm the saved details and status match. Try submitting a blank description. |
 
-**Current checks:** Run `python -m unittest -v`, `python -m ruff check .`, `python -m ruff format --check .`, and `python compare_status_patterns.py`. The existing standard-library test suite was extended for the Flask app rather than introducing pytest. The [GitHub Actions workflow](.github/workflows/checks.yml) runs these commands on pushes and pull requests after the implementation is uploaded. Local commands passed; no remote CI run has yet been observed. Browser and human checks remain subject to the evidence limits in [VERIFICATION.md](VERIFICATION.md).
+**Current checks:** Run `python -m unittest -v`, `python -m ruff check .`, `python -m ruff format --check .`, and `python compare_status_patterns.py`. The existing standard-library test suite was extended for the Flask app rather than introducing pytest. The [GitHub Actions workflow](.github/workflows/checks.yml) runs these commands on pushes and pull requests. Local commands passed, and [fork CI for code commit 3a872ce](https://github.com/oa356/IS218_GroupCustomer/actions/runs/47879067193) passed on Ubuntu and Windows. No upstream PR workflow run has been observed. Browser and human checks remain subject to the evidence limits in [VERIFICATION.md](VERIFICATION.md).
 
 - **Phone:** Complete intake and find the saved inquiry at a narrow phone width.
 - **Keyboard:** Complete intake using Tab, Shift+Tab, and Enter. Check focus visibility and whether errors are easy to find.
@@ -80,10 +80,10 @@ The initial plan compared local and hosted options. The implementation now uses 
 - **Peer task:** Ask a real classmate to enter a city-bike inquiry and find it in the repair list without coaching. Record what confused them in a GitHub issue. Reply with the team's decision to act, investigate, defer, or decline. Link any resulting change and check, then ask the classmate to retry before closing an issue that received a change.
 - **Repository:** [IS218_GroupCustomer](https://github.com/ab2855/IS218_GroupCustomer)
 - **Current work:** [Staff browser app](app.py), [shared queue and storage](repair_queue.py), [CLI tests](test_repair_queue.py), and [HTTP integration tests](test_staff_app.py). [Starter revision and tests](https://github.com/ab2855/IS218_GroupCustomer/commit/993f83921eb04608d9bd272c8f9bb088d065609c).
-- **Feedback issue:** [AI-assisted review and follow-up #1](https://github.com/ab2855/IS218_GroupCustomer/issues/1). The new implementation addresses the missing form locally. Ashlee's manual CLI check is recorded below; the actual classmate attempt, teammate cross-reviews, browser-app publication, and human retry remain pending.
+- **Feedback issue:** [AI-assisted review and follow-up #1](https://github.com/ab2855/IS218_GroupCustomer/issues/1). The published PR addresses the missing form. Ashlee's manual CLI check is recorded below; repository-owner review/merge, the actual classmate attempt, teammate cross-reviews, and human retry remain pending.
 - **Changed:** Added an AI-assisted local Python and SQLite prototype for the staff queue. It saves and lists fictional inquiries and enforces status changes.
 - **Checked:** The First Working Slice and Integrated Build preserve earlier CLI evidence. The Connected staff app and December 7 integration sections distinguish the browser app checks from later publication and review steps.
-- **Next:** Upload the tested implementation, observe GitHub CI, and collect the classmate's actual attempt and retry. Ashlee and Olu still review each other's assigned work. See [README.md](README.md) to run the staff form.
+- **Next:** Obtain repository-owner review/merge of PR #2 and collect the classmate's actual attempt and retry. Ashlee and Olu still review each other's assigned work. See [README.md](README.md) to run the staff form.
 
 ## Run the starter locally
 
@@ -103,13 +103,17 @@ The first attempt to mark the inquiry Completed should fail because it is still 
 
 ## First Working Slice
 
+**Current published version (unmerged PR):** [Local staff app](https://github.com/oa356/IS218_GroupCustomer/blob/staff-intake-web-app/app.py) · [Code branch](https://github.com/oa356/IS218_GroupCustomer/tree/staff-intake-web-app) · [Run/setup](https://github.com/oa356/IS218_GroupCustomer/blob/staff-intake-web-app/README.md#run-the-browser-app) · [HTTP tests](https://github.com/oa356/IS218_GroupCustomer/blob/staff-intake-web-app/test_staff_app.py) · [CLI tests](https://github.com/oa356/IS218_GroupCustomer/blob/staff-intake-web-app/test_repair_queue.py) · [PR #2](https://github.com/ab2855/IS218_GroupCustomer/pull/2) · [Passing fork CI for code commit 3a872ce](https://github.com/oa356/IS218_GroupCustomer/actions/runs/47879067193).
+
+The published branch contains the connected local browser app and the preserved CLI. Codex verified 16 tests (4 CLI and 12 HTTP), lint/format, and all 16 State/table comparisons. Fork CI passed on Ubuntu and Windows for `3a872ce`; this is technical evidence, not a human peer trial. Repository-owner merge, live browser/phone/keyboard checks, teammate cross-review, and the real classmate observation/fix/retry loop remain pending.
+
 - **App:** [Local command-line staff queue](repair_queue.py)
 - **Repository:** [IS218_GroupCustomer](https://github.com/ab2855/IS218_GroupCustomer)
 - **Relevant check:** [Automated staff entry, queue, invalid input, and restart test](test_repair_queue.py)
 
 **Changed:** The local queue accepts staff-entered fictional inquiries and displays saved records.  
 **Checked:** Codex ran `python -m unittest -v` locally. All four tests passed.  
-**Next:** Ashlee and Olu review each other's assigned work, upload the now-connected staff form, and have a real classmate try intake and review.
+**Next:** Ashlee and Olu review each other's assigned work, obtain owner review/merge of the published staff-form PR, and have a real classmate try intake and review.
 
 ### Try the slice
 
@@ -136,7 +140,7 @@ The initial experiment compared the transition table with if/else. Codex has now
 | Part | Team owner | Assigned reviewer | Work and checks so far |
 | --- | --- | --- | --- |
 | Repair queue and storage | Ashlee | Olu | Codex assisted with the CLI implementation and automated checks. Ashlee personally added Rider A's city-bike loose-chain inquiry in the VS Code terminal and verified inquiry #1 in the queue as Pending review, as recorded on December 7. Olu's review remains pending confirmation. |
-| Staff intake form | Olu | Ashlee | Codex implemented the connected Flask form, queue, and details at the user's request, with 11 HTTP integration tests. Olu's personal build/check and Ashlee's review remain pending confirmation. |
+| Staff intake form | Olu | Ashlee | Codex implemented the connected Flask form, queue, and details at the user's request, with 12 HTTP integration tests in the current 16-test suite. Olu's personal build/check and Ashlee's review remain pending confirmation. |
 
 **Simulated customer input (Maya Chen, paraphrased):** Staff need one queue to review requests and communicate an accurate status.
 
@@ -144,7 +148,11 @@ The initial experiment compared the transition table with if/else. Codex has now
 
 ## Integrated Build
 
-This section preserves the command-line checkpoint and its evidence from main before the proposed browser-app integration. Its four-test results refer to that CLI revision.
+**Current published version (unmerged PR):** [Local staff app](https://github.com/oa356/IS218_GroupCustomer/blob/staff-intake-web-app/app.py) · [Code branch](https://github.com/oa356/IS218_GroupCustomer/tree/staff-intake-web-app) · [Run/setup](https://github.com/oa356/IS218_GroupCustomer/blob/staff-intake-web-app/README.md#run-the-browser-app) · [HTTP tests](https://github.com/oa356/IS218_GroupCustomer/blob/staff-intake-web-app/test_staff_app.py) · [CLI tests](https://github.com/oa356/IS218_GroupCustomer/blob/staff-intake-web-app/test_repair_queue.py) · [PR #2](https://github.com/ab2855/IS218_GroupCustomer/pull/2) · [Passing fork CI for code commit 3a872ce](https://github.com/oa356/IS218_GroupCustomer/actions/runs/47879067193).
+
+The published branch contains the connected local browser app and the preserved CLI. Codex verified 16 tests (4 CLI and 12 HTTP), lint/format, and all 16 State/table comparisons. Fork CI passed on Ubuntu and Windows for `3a872ce`; this is technical evidence, not a human peer trial. Repository-owner merge, live browser/phone/keyboard checks, teammate cross-review, and the real classmate observation/fix/retry loop remain pending.
+
+This section preserves the command-line checkpoint and its evidence from main before the now-published, unmerged browser-app integration. Its four-test results refer to that CLI revision.
 
 [Local app](repair_queue.py) · [Repository](https://github.com/ab2855/IS218_GroupCustomer) · [Tested revision and workflow test](https://github.com/ab2855/IS218_GroupCustomer/blob/4ba2bf4e3eb1a108529d2d87dae81a5379d761b8/test_repair_queue.py)
 
@@ -185,11 +193,15 @@ This revision runs locally from the command line. Codex assisted with the handof
 
 ## Improve and Hand Off
 
-[Command-line app](repair_queue.py) · [Proposed staff browser app](app.py) · [Repository](https://github.com/ab2855/IS218_GroupCustomer) · [Workflow tests at the verified revision](https://github.com/ab2855/IS218_GroupCustomer/blob/828aaf85f98beb406ec0bf4e5663b62644c10971/test_repair_queue.py) · [Technical review and browser app patches](https://github.com/ab2855/IS218_GroupCustomer/issues/1)
+**Current published version (unmerged PR):** [Local staff app](https://github.com/oa356/IS218_GroupCustomer/blob/staff-intake-web-app/app.py) · [Code branch](https://github.com/oa356/IS218_GroupCustomer/tree/staff-intake-web-app) · [Run/setup](https://github.com/oa356/IS218_GroupCustomer/blob/staff-intake-web-app/README.md#run-the-browser-app) · [HTTP tests](https://github.com/oa356/IS218_GroupCustomer/blob/staff-intake-web-app/test_staff_app.py) · [CLI tests](https://github.com/oa356/IS218_GroupCustomer/blob/staff-intake-web-app/test_repair_queue.py) · [PR #2](https://github.com/ab2855/IS218_GroupCustomer/pull/2) · [Passing fork CI for code commit 3a872ce](https://github.com/oa356/IS218_GroupCustomer/actions/runs/47879067193).
+
+The published branch contains the connected local browser app and the preserved CLI. Codex verified 16 tests (4 CLI and 12 HTTP), lint/format, and all 16 State/table comparisons. Fork CI passed on Ubuntu and Windows for `3a872ce`; this is technical evidence, not a human peer trial. Repository-owner merge, live browser/phone/keyboard checks, teammate cross-review, and the real classmate observation/fix/retry loop remain pending.
+
+[Command-line app](repair_queue.py) · [Published staff browser app](app.py) · [Repository](https://github.com/ab2855/IS218_GroupCustomer) · [Workflow tests at the verified revision](https://github.com/ab2855/IS218_GroupCustomer/blob/828aaf85f98beb406ec0bf4e5663b62644c10971/test_repair_queue.py) · [Technical review and browser app patches](https://github.com/ab2855/IS218_GroupCustomer/issues/1)
 
 ### Setup and demo
 
-The following CLI setup and review task are retained from the published handoff. The browser app proposed in this change has separate setup in [README.md](README.md); browser checks and personal classmate observations remain pending.
+The following CLI setup and review task are retained from the published handoff. The browser app published in PR #2 has separate setup in [README.md](README.md); browser checks and personal classmate observations remain pending.
 
 Download or clone the repository, open a terminal in the folder containing `repair_queue.py`, and use Python 3. The command-line version needs no extra packages. Follow the [Integrated Build demo](#run-the-workflow) with a fresh SQLite filename, and use the ID printed when you create the request. Run `python -m unittest -v` to repeat the automated checks.
 
@@ -210,7 +222,7 @@ Maya Chen is the fictional Bench & Bolt customer. This scope assessment uses the
 
 ### Review evidence and team contributions
 
-[Issue #1](https://github.com/ab2855/IS218_GroupCustomer/issues/1) records AI-assisted technical findings and the browser implementation response. At the preserved main revision `ed7eed8`, the published deliverable was the command-line app. This proposed change adds the connected browser form, queue, and detail views while retaining the CLI and its handoff. Publication and remote CI results have not yet been observed.
+[Issue #1](https://github.com/ab2855/IS218_GroupCustomer/issues/1) records AI-assisted technical findings and the browser implementation response. At the preserved main revision `ed7eed8`, the published deliverable was the command-line app. The published PR adds the connected browser form, queue, and detail views while retaining the CLI and its handoff. Fork CI for code commit `3a872ce` passed on Ubuntu and Windows; repository-owner review/merge and upstream PR CI remain pending.
 
 | Evidence | Current status |
 | --- | --- |
@@ -230,9 +242,9 @@ Maya Chen is the fictional Bench & Bolt customer. This scope assessment uses the
 
 **Checked locally on December 6, before the December 7 integration:** All **15 tests** passed (4 original CLI tests and 11 new HTTP integration tests). Ruff lint and format checks passed. The actual State-pattern comparison passed all 16 pairs. An independent code review found no blocking integration flaw and identified a long-label wrapping gap; the queue heading now wraps unbroken rider labels.
 
-**Verification limits:** The app started with debug mode off on a loopback address. The available browser could not reach that loopback server. Local-file preview navigation was also rejected by the browser's URL security policy. Consequently full live-browser, phone reflow, and physical keyboard checks are not recorded as passed. HTTP tests verify form submission and storage but do not substitute for those browser checks. GitHub publication/CI and personal classmate testing also remain unverified.
+**Verification limits:** The app started with debug mode off on a loopback address. The available browser could not reach that loopback server. Local-file preview navigation was also rejected by the browser's URL security policy. Consequently full live-browser, phone reflow, and physical keyboard checks are not recorded as passed. HTTP tests verify form submission and storage but do not substitute for those browser checks. At this December 6 checkpoint, publication/CI had not yet been verified. The December 7 PR and passing fork CI are linked above; personal classmate testing remains unverified.
 
-**Review response:** Implemented the missing form and completed the pattern comparison in response to issue #1. The issue stays open for publication, team review, and a real classmate retry. Ashlee's separately recorded CLI check is preserved above. No additional personal teammate activity, human usability result, elapsed time, or remote CI success is claimed.
+**Review response:** Implemented the missing form and completed the pattern comparison in response to issue #1. The issue stays open for owner merge, team review, and a real classmate retry. Ashlee's separately recorded CLI check is preserved above. Beyond the linked fork CI and her recorded check, no additional personal teammate activity, human usability result, or elapsed time is claimed.
 
 ## Integration with updated main · December 7, 2026
 
@@ -240,6 +252,6 @@ Maya Chen is the fictional Bench & Bolt customer. This scope assessment uses the
 
 **Confirmed personal evidence:** Ashlee's December 7 record says she manually created Rider A's city-bike request for a loose chain in the VS Code terminal and found inquiry #1 as **Pending review**. This is a CLI creation/listing check; it does not establish a browser-form review, a teammate cross-review, or a classmate usability result. Olu's personal implementation/check and both assigned cross-reviews remain pending confirmation.
 
-**Checks and publication:** The December 6 prepared browser implementation passed 15 local tests, Ruff lint/format, and the 16-pair State-pattern comparison. Those results are separate from the earlier four-test published CLI evidence. The integrated branch preserves the updated CLI assertions and adds a cross-interface handoff regression. Codex ran all **16 tests** locally in **20.972 seconds**: 4 CLI tests and 12 HTTP integration tests, including browser-client submission followed by a fresh CLI handoff read. All passed. Ruff lint and format checks passed. The pattern comparison again matched all 16 pairs (3 allowed, 13 rejected; State 33 comparable lines versus table 8). The recorded duration is test runtime, not a classmate task time. The browser implementation is published in [pull request #2](https://github.com/ab2855/IS218_GroupCustomer/pull/2). [Fork GitHub Actions](https://github.com/oa356/IS218_GroupCustomer/actions/runs/47877154763) passed on Ubuntu and Windows for implementation commit `3b06d750e81ce8fe99e2f34af191a46d602eabfb`, including tests, Ruff, and the pattern comparison. No upstream pull-request workflow run has been observed; repository-owner review/merge is still pending.
+**Checks and publication:** The December 6 prepared browser implementation passed 15 local tests, Ruff lint/format, and the 16-pair State-pattern comparison. Those results are separate from the earlier four-test published CLI evidence. The integrated branch preserves the updated CLI assertions and adds a cross-interface handoff regression. Codex ran all **16 tests** locally in **20.972 seconds**: 4 CLI tests and 12 HTTP integration tests, including browser-client submission followed by a fresh CLI handoff read. All passed. Ruff lint and format checks passed. The pattern comparison again matched all 16 pairs (3 allowed, 13 rejected; State 33 comparable lines versus table 8). The recorded duration is test runtime, not a classmate task time. The browser implementation is published in [pull request #2](https://github.com/ab2855/IS218_GroupCustomer/pull/2). [Fork GitHub Actions](https://github.com/oa356/IS218_GroupCustomer/actions/runs/47879067193) passed on Ubuntu and Windows for code commit `3a872ce40ef794482df81d515d029e94432e4c62`, including tests, Ruff, and the pattern comparison. No upstream pull-request workflow run has been observed; repository-owner review/merge is still pending.
 
 **Open decisions and review:** The simulated **Needs follow-up** request and proposed deferral remain documented for team/customer review; no agreed decision or implementation of that flag is claimed. The real classmate's uncoached attempt, actual confusion, approximate task time, and retry remain pending in [issue #1](https://github.com/ab2855/IS218_GroupCustomer/issues/1). Phone and keyboard browser checks remain subject to [VERIFICATION.md](VERIFICATION.md).
