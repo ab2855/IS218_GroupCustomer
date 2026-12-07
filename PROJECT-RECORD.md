@@ -217,3 +217,13 @@ Maya Chen is the fictional Bench & Bolt customer. This scope assessment uses the
 - **Changed** — Added reproducible setup, a demo task, and a check of each agreed story.
 - **Checked** — Codex reran `python -m unittest -v` on revision `828aaf8`. All four tests passed. Ashlee separately verified request creation and queue listing in the VS Code terminal.
 - **Next** — Record the remaining teammate work and cross-review, then link a real classmate's observation, the resulting fix, and their retry.
+
+
+## Hosted customer / owner browser demo
+
+Open https://ab2855.github.io/IS218-Portfolio/bench-and-bolt/ . The customer screen accepts fictional requests; the simulated owner screen lists, filters and changes status and displays handoff text. Saved records persist in this browser's local storage after refresh/reopening. They do not sync across devices, and the owner screen is deliberately labeled a simulated role, not an authenticated staff account. Use fictional details only. The original Python/SQLite implementation remains unchanged.
+
+This is an AI-assisted browser demo added in response to Ashlee's reported professor-feedback notes. It does not claim Olu authored a form or completed a teammate review. It extends the demo presentation to include a customer screen; the original staff-intake selection and pending customer-change decision remain in the historical record.
+
+Checked during preparation: node check-web.mjs passed valid intake, blank/unsupported/overlong input rejection, Pending review → Completed rejection, accepted/completed handoff, serialized reload and final-state rejection. Browser and real-reviewer results must be recorded separately. Physical-phone/teammate checks and the existing Needs follow-up decision remain pending.
+

@@ -1,0 +1,13 @@
+import {ALLOWED,validate,change,handoff,load,persist} from './model.mjs';
+const $=id=>document.getElementById(id);let records=[];let storageOK=true;
+try{records=load(localStorage);}catch(e){storageOK=false;$('storage-error').textContent=e.message;}
+function el(tag,text,cls){const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;}
+function card(r,owner){const box=el('article',null,'request');box.append(el('span',r.status,'badge'),el('h3',`${r.rider} · ${r.bike} bike`),el('p',r.problem),el('small',`Request ${r.id}`));if(r.day)box.append(el('p',`Requested day: ${r.day}`));box.append(el('p',handoff(r.status),'handoff'));
+ if(owner){const actions=el('div',null,'actions');for(const next of ALLOWED[r.status]){const b=el('button',next);b.type='button';b.onclick=()=>update(r.id,next);actions.append(b);}if(r.status==='Pending review'){const b=el('button','Test invalid: complete pending request','secondary');b.type='button';b.onclick=()=>update(r.id,'Completed');actions.append(b);}box.append(actions);}return box;}
+function render(){for(const [id,owner] of [['customer-requests',false],['owner-requests',true]]){const list=$(id);list.replaceChildren();const rows=records.filter(r=>!owner||$('filter').value==='all'||r.status===$('filter').value);if(!rows.length)list.append(el('p','No requests here yet.','empty'));for(const r of rows)list.append(card(r,owner));}}
+function save(next){if(!storageOK)throw Error('Storage is unavailable. Your request has not been saved.');persist(localStorage,next);records=next;render();}
+function update(id,next){try{save(records.map(r=>r.id===id?change(r,next):r));$('owner-message').textContent='Saved. Customer status and handoff updated.';}catch(e){$('owner-message').textContent=e.message+' Saved data was not changed.';}}
+$('request-form').addEventListener('submit',e=>{e.preventDefault();$('form-error').textContent='';try{const data=validate(Object.fromEntries(new FormData(e.target)));const id=crypto.randomUUID();save([...records,{...data,id,status:'Pending review'}]);e.target.reset();$('form-error').textContent='Request saved. Find it in your requests and the owner queue.';}catch(error){$('form-error').textContent=error.message;}});
+$('filter').onchange=render;
+function screen(){const owner=location.hash==='#owner';$('owner').hidden=!owner;$('customer').hidden=owner;$('owner-tab').setAttribute('aria-current',owner?'page':'false');$('customer-tab').setAttribute('aria-current',owner?'false':'page');}window.addEventListener('hashchange',screen);screen();render();
+window.addEventListener('storage',()=>{try{records=load(localStorage);render();}catch(e){$('storage-error').textContent=e.message;}});

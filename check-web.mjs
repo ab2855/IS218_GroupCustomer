@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {validate,change,handoff,load,persist} from './docs/model.mjs';
+const store=new Map();const storage={getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)};
+const row={...validate({rider:'Rider A',bike:'city',problem:'Loose chain',day:'Friday'}),id:'test-1',status:'Pending review'};
+persist(storage,[row]);assert.equal(load(storage)[0].problem,'Loose chain');
+assert.throws(()=>validate({...row,problem:' '}));assert.throws(()=>change(row,'Completed'));
+let accepted=change(load(storage)[0],'Accepted');persist(storage,[accepted]);assert.match(handoff(load(storage)[0].status),/arrange a time/);
+persist(storage,[change(accepted,'Completed')]);assert.equal(load(storage)[0].status,'Completed');assert.match(handoff(load(storage)[0].status),/pickup/);assert.throws(()=>change(load(storage)[0],'Accepted'));
+assert.throws(()=>validate({...row,bike:'mountain'}));assert.throws(()=>validate({...row,problem:'x'.repeat(241)}));
+console.log('PASS: valid intake, blank/invalid input, rejected transition, accepted/completed handoff, serialized persistence and terminal-state rejection.');
