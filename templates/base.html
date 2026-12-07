@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Staff queue{% endblock %} · Bench &amp; Bolt</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('queue') }}" aria-label="Bench and Bolt staff queue">
+      <span class="brand-mark" aria-hidden="true">B<span>&amp;</span>B</span>
+      <span>BENCH &amp; BOLT<small>NEIGHBORHOOD BIKE REPAIR</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="{{ url_for('queue') }}" {% if request.endpoint == 'queue' %}aria-current="page"{% endif %}>Repair queue</a>
+      <a class="button button-small" href="{{ url_for('new_inquiry') }}" {% if request.endpoint == 'new_inquiry' %}aria-current="page"{% endif %}>New inquiry</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    {% with messages = get_flashed_messages() %}{% for message in messages %}
+      <div class="notice success" role="status">{{ message }}</div>
+    {% endfor %}{% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer><span>Good repairs start with a clear request.</span><span>Local staff prototype · Fictional records only</span></footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}New repair inquiry{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('queue') }}">← Repair queue</a>
+<section class="page-heading"><div><p class="eyebrow">STAFF INTAKE</p><h1>A new repair<span class="heading-dot">.</span></h1><p class="lede">Capture the details. Give the next person a good starting point.</p></div></section>
+<div class="form-layout">
+  <section class="panel">
+    {% if errors %}<div class="notice error-summary" role="alert" tabindex="-1" data-error-summary><h2>Check this entry</h2><ul>{% for field, message in errors.items() %}<li><a href="#{{ field }}">{{ message }}</a></li>{% endfor %}</ul></div>{% endif %}
+    <form action="{{ url_for('new_inquiry') }}" method="post" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <p class="form-intro">All fields are required unless marked optional.</p>
+      <div class="field"><label for="rider_label">Fictional rider label</label><p class="field-hint" id="rider_label-hint">For example, Rider A. Use fictional details only.</p><input id="rider_label" name="rider_label" value="{{ values.rider_label }}" required autocomplete="off" aria-describedby="rider_label-hint{% if 'rider_label' in errors %} rider_label-error{% endif %}" {% if 'rider_label' in errors %}aria-invalid="true"{% endif %}>{% if 'rider_label' in errors %}<p class="field-error" id="rider_label-error">{{ errors.rider_label }}</p>{% endif %}</div>
+      <div class="field"><label for="bike_type">Bike type</label><select id="bike_type" name="bike_type" required {% if 'bike_type' in errors %}aria-invalid="true" aria-describedby="bike_type-error"{% endif %}><option value="">Choose a bike type</option>{% for bike in bike_types %}<option value="{{ bike }}" {% if values.bike_type == bike %}selected{% endif %}>{{ bike|capitalize }}</option>{% endfor %}</select>{% if 'bike_type' in errors %}<p class="field-error" id="bike_type-error">{{ errors.bike_type }}</p>{% endif %}</div>
+      <div class="field"><label for="problem">What needs repair?</label><p class="field-hint" id="problem-hint">Describe the problem in 1–240 characters.</p><textarea id="problem" name="problem" rows="4" required maxlength="240" aria-describedby="problem-hint{% if 'problem' in errors %} problem-error{% endif %}" {% if 'problem' in errors %}aria-invalid="true"{% endif %}>{{ values.problem }}</textarea>{% if 'problem' in errors %}<p class="field-error" id="problem-error">{{ errors.problem }}</p>{% endif %}</div>
+      <div class="field"><label for="preferred_day">Requested day <span class="optional">(optional)</span></label><p class="field-hint" id="preferred_day-hint">A preference, not a confirmed appointment. Up to 40 characters.</p><input id="preferred_day" name="preferred_day" value="{{ values.preferred_day }}" maxlength="40" aria-describedby="preferred_day-hint{% if 'preferred_day' in errors %} preferred_day-error{% endif %}" {% if 'preferred_day' in errors %}aria-invalid="true"{% endif %}>{% if 'preferred_day' in errors %}<p class="field-error" id="preferred_day-error">{{ errors.preferred_day }}</p>{% endif %}</div>
+      <div class="form-actions"><button class="button" type="submit">Save inquiry <span aria-hidden="true">↗</span></button><a href="{{ url_for('queue') }}">Cancel</a></div>
+    </form>
+  </section>
+  <aside class="intake-aside"><span class="aside-number">01 / INTAKE</span><h2>From a note<br>to the queue.</h2><p>New inquiries start as <strong>Pending review</strong>. Review the details before accepting or declining the job.</p><div class="aside-rule"></div><p>After saving, you’ll see the inquiry ID and saved details. You can find it again in the repair queue.</p></aside>
+</div>
+{% endblock %}

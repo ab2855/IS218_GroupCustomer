@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Inquiry #{{ inquiry.id }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('queue') }}">← Repair queue</a>
+<section class="page-heading"><div><p class="eyebrow">INQUIRY #{{ inquiry.id }}</p><h1>{{ inquiry.rider_label }}<span class="heading-dot">.</span></h1><p class="lede">Saved repair details and the next step for staff.</p></div><span class="status status-{{ inquiry.status|lower|replace(' ', '-') }}">{{ inquiry.status }}</span></section>
+{% if error %}<div class="notice error-summary" role="alert" tabindex="-1" data-error-summary><h2>Status was not changed</h2><p>{{ error }}</p></div>{% endif %}
+<div class="detail-layout">
+  <section class="panel"><h2>Repair details</h2><dl class="detail-list"><div><dt>Inquiry ID</dt><dd>#{{ inquiry.id }}</dd></div><div><dt>Fictional rider</dt><dd>{{ inquiry.rider_label }}</dd></div><div><dt>Bike type</dt><dd>{{ inquiry.bike_type|capitalize }}</dd></div><div><dt>Problem description</dt><dd class="problem">{{ inquiry.problem }}</dd></div><div><dt>Requested day</dt><dd>{{ inquiry.preferred_day or 'No preference' }}<small>A preference, not a confirmed appointment.</small></dd></div><div><dt>Saved status</dt><dd>{{ inquiry.status }}</dd></div></dl></section>
+  <section class="next-step"><p class="eyebrow">WHAT HAPPENS NEXT</p><h2>{{ 'Review this request' if inquiry.status == 'Pending review' else 'Finish the repair' if inquiry.status == 'Accepted' else 'Request closed' }}</h2><p>{{ next_step }}</p><p class="rider-handoff"><strong>Rider handoff:</strong> {{ rider_next_step }}</p>{% if actions %}<form action="{{ url_for('change_status', inquiry_id=inquiry.id) }}" method="post" class="status-actions"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% for action in actions %}<button class="button{% if action == 'Declined' %} button-secondary{% endif %}" name="new_status" value="{{ action }}" type="submit">{{ 'Accept request' if action == 'Accepted' else 'Decline request' if action == 'Declined' else 'Mark completed' }}</button>{% endfor %}</form>{% else %}<a class="text-link" href="{{ url_for('queue') }}">Return to repair queue <span aria-hidden="true">↗</span></a>{% endif %}</section>
+</div>
+{% endblock %}

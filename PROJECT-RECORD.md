@@ -13,11 +13,11 @@
 
 We chose A because it is easier to build and better serves the shop workers who need to enter and manage repair inquiries. Scope covers staff intake, review, status updates, and saved inquiry details. Rider self-service, appointment booking, payments, quotes, inventory, and automated messages are outside this version.
 
-Customer agreements will be linked in the team's single `customer-kit/CUSTOMER-NOTES.md` once it is added.
+The recorded simulated customer context and chosen scope are collected in [customer-kit/CUSTOMER-NOTES.md](customer-kit/CUSTOMER-NOTES.md). No new customer agreement is claimed.
 
 ## Stories in build order
 
-The team confirmed these four stories. Checks below are planned.
+The team confirmed these four stories. The expected results remain the acceptance criteria; the implementation and AI-executed checks are recorded below.
 
 | Story | Expected result | What comes first | Owner | Reviewer |
 | --- | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ Each part has one main responsibility. For the pattern comparison, try a State p
 | Local staff app | Candidate stack is Python, Flask, and SQLite. The tools are free and the prototype needs no hosting fee. | Run locally for a trusted coordinator using fictional records. |
 | Hosted staff app | Could use the same web framework with persistent storage. Hosting cost depends on the provider and plan. | A publicly reachable version requires tested server-side coordinator permissions and protection for the private queue. |
 
-Stack, hosting, and pattern are proposals for the team to review before coding.
+The initial plan compared local and hosted options. The implementation now uses Python, Flask, and SQLite as a local staff app. The transition table is retained after the State-pattern experiment described below. Public hosting remains outside this version; teammate review of the AI-assisted implementation is still pending.
 
 ## Planned checks
 
@@ -65,7 +65,7 @@ Stack, hosting, and pattern are proposals for the team to review before coding.
 | Integration | Save a fictional inquiry and load it from the queue and detail views. Reject a direct Pending review → Completed attempt and verify the stored record is unchanged. |
 | End-to-end | Create a city-bike inquiry for Rider A with a loose chain. Find it, accept it, complete it, restart the app, and confirm the saved details and status match. Try submitting a blank description. |
 
-**If the Python stack is chosen:** Run `python -m pytest`, `python -m ruff check .`, and `python -m ruff format --check .` locally and in CI on pushes and pull requests once configured. Ruff checks common mistakes without running the app. Fix reported issues, rerun the failed command, and verify CI passes. Run phone, keyboard, and classmate checks manually. Commands and CI are proposals pending setup and verification.
+**Current checks:** Run `python -m unittest -v`, `python -m ruff check .`, `python -m ruff format --check .`, and `python compare_status_patterns.py`. The existing standard-library test suite was extended for the Flask app rather than introducing pytest. The [GitHub Actions workflow](.github/workflows/checks.yml) runs these commands on pushes and pull requests after the implementation is uploaded. Local commands passed; no remote CI run has yet been observed. Browser and human checks remain subject to the evidence limits in [VERIFICATION.md](VERIFICATION.md).
 
 - **Phone:** Complete intake and find the saved inquiry at a narrow phone width.
 - **Keyboard:** Complete intake using Tab, Shift+Tab, and Enter. Check focus visibility and whether errors are easy to find.
@@ -77,11 +77,11 @@ Stack, hosting, and pattern are proposals for the team to review before coding.
 - **AI review:** AI helped compare scope and draft four stories from the kit. The team chose Option A and confirmed the four stories. Review the proposed technical plan before asking for code.
 - **Peer task:** Ask a real classmate to enter a city-bike inquiry and find it in the repair list without coaching. Record what confused them in a GitHub issue. Reply with the team's decision to act, investigate, defer, or decline. Link any resulting change and check, then ask the classmate to retry before closing an issue that received a change.
 - **Repository:** [IS218_GroupCustomer](https://github.com/ab2855/IS218_GroupCustomer)
-- **Current work:** [Local staff queue prototype](repair_queue.py) and [automated tests](test_repair_queue.py). [Starter revision and tests](https://github.com/ab2855/IS218_GroupCustomer/commit/993f83921eb04608d9bd272c8f9bb088d065609c).
-- **Real classmate review, issue, resulting change, and retest:** Pending.
+- **Current work:** [Staff browser app](app.py), [shared queue and storage](repair_queue.py), [CLI tests](test_repair_queue.py), and [HTTP integration tests](test_staff_app.py). [Starter revision and tests](https://github.com/ab2855/IS218_GroupCustomer/commit/993f83921eb04608d9bd272c8f9bb088d065609c).
+- **Feedback issue:** [AI-assisted review and follow-up #1](https://github.com/ab2855/IS218_GroupCustomer/issues/1). The new implementation addresses the missing form locally. Ashlee's manual CLI check is recorded below; the actual classmate attempt, teammate cross-reviews, browser-app publication, and human retry remain pending.
 - **Changed:** Added an AI-assisted local Python and SQLite prototype for the staff queue. It saves and lists fictional inquiries and enforces status changes.
-- **Checked:** See the First Working Slice below for the latest local test results.
-- **Next:** Ashlee runs the checks and reviews the code, then coordinates with Olu to connect the staff intake form. Phone and keyboard form checks and CI are pending.
+- **Checked:** The First Working Slice and Integrated Build preserve earlier CLI evidence. The Connected staff app and December 7 integration sections distinguish the browser app checks from later publication and review steps.
+- **Next:** Upload the tested implementation, observe GitHub CI, and collect the classmate's actual attempt and retry. Ashlee and Olu still review each other's assigned work. See [README.md](README.md) to run the staff form.
 
 ## Run the starter locally
 
@@ -97,7 +97,7 @@ python repair_queue.py --db demo.sqlite3 list
 python -m unittest -v
 ```
 
-The first attempt to mark the inquiry Completed should fail because it is still Pending review. The starter uses a command-line queue and Python's built-in SQLite and unittest modules so it can run without installing packages. The browser interface, hosted access, and Olu's staff intake form are pending. Keep demo database files local.
+The first attempt to mark the inquiry Completed should fail because it is still Pending review. The starter uses a command-line queue and Python's built-in SQLite and unittest modules so it can run without installing packages. A staff browser interface is now implemented; see [README.md](README.md). Public hosted access is outside this local version. The new form was implemented with Codex assistance; Olu's personal contribution/review is not claimed. Keep demo database files local.
 
 ## First Working Slice
 
@@ -107,7 +107,7 @@ The first attempt to mark the inquiry Completed should fail because it is still 
 
 **Changed:** The local queue accepts staff-entered fictional inquiries and displays saved records.  
 **Checked:** Codex ran `python -m unittest -v` locally. All four tests passed.  
-**Next:** Ashlee and Olu review each other's work, connect the staff form, and have a real classmate try intake and review.
+**Next:** Ashlee and Olu review each other's assigned work, upload the now-connected staff form, and have a real classmate try intake and review.
 
 ### Try the slice
 
@@ -129,18 +129,20 @@ python -m unittest -v
 
 ### Design pattern and contributions
 
-Codex tried a table-driven approach for status changes and compared it with an if/else version. Both returned the same answer for all 16 pairs of existing and requested statuses. The prototype uses the table so allowed changes are visible in one place.
+The initial experiment compared the transition table with if/else. Codex has now completed the originally planned [State-pattern comparison](compare_status_patterns.py), using real Pending, Accepted, Declined, and Completed classes. Both approaches match the required result for all 16 status pairs: 3 allowed and 13 rejected. Comparable transition declarations, dispatch, and the boolean adapter use 33 nonblank, noncomment lines for State and 8 for the table (excluding storage and the shared harness). The implementation keeps the table so this small workflow is visible in one place; State classes would be useful if states later gained distinct behavior. This is an AI-assisted implementation choice pending the team's personal review.
 
 | Part | Team owner | Assigned reviewer | Work and checks so far |
 | --- | --- | --- | --- |
-| Repair queue and storage | Ashlee | Olu | Codex built and locally tested the CLI starter. Ashlee's personal build or check and Olu's review are pending confirmation. |
-| Staff intake form | Olu | Ashlee | Form implementation and review are pending confirmation. The command-line entry command supports this checkpoint's local test. |
+| Repair queue and storage | Ashlee | Olu | Codex assisted with the CLI implementation and automated checks. Ashlee personally added Rider A's city-bike loose-chain inquiry in the VS Code terminal and verified inquiry #1 in the queue as Pending review, as recorded on December 7. Olu's review remains pending confirmation. |
+| Staff intake form | Olu | Ashlee | Codex implemented the connected Flask form, queue, and details at the user's request, with 11 HTTP integration tests. Olu's personal build/check and Ashlee's review remain pending confirmation. |
 
 **Simulated customer input (Maya Chen, paraphrased):** Staff need one queue to review requests and communicate an accurate status.
 
-**Real classmate review:** Pending. Ask a classmate to enter a fictional city-bike repair request, find it in the queue, and describe where they got confused. Record the actual result and link the issue here when available.
+**Real classmate review:** [Issue #1](https://github.com/ab2855/IS218_GroupCustomer/issues/1) records AI-assisted findings and the implementation response. A classmate's own entry/find attempt, actual confusion, elapsed time, and retry have not been recorded. They remain pending.
 
 ## Integrated Build
+
+This section preserves the command-line checkpoint and its evidence from main before the proposed browser-app integration. Its four-test results refer to that CLI revision.
 
 [Local app](repair_queue.py) · [Repository](https://github.com/ab2855/IS218_GroupCustomer) · [Tested revision and workflow test](https://github.com/ab2855/IS218_GroupCustomer/blob/4ba2bf4e3eb1a108529d2d87dae81a5379d761b8/test_repair_queue.py)
 
@@ -181,9 +183,11 @@ This revision runs locally from the command line. Codex assisted with the handof
 
 ## Improve and Hand Off
 
-[Runnable local app](repair_queue.py) · [Repository](https://github.com/ab2855/IS218_GroupCustomer) · [Workflow tests at the verified revision](https://github.com/ab2855/IS218_GroupCustomer/blob/828aaf85f98beb406ec0bf4e5663b62644c10971/test_repair_queue.py) · [Technical review and browser app patches](https://github.com/ab2855/IS218_GroupCustomer/issues/1)
+[Command-line app](repair_queue.py) · [Proposed staff browser app](app.py) · [Repository](https://github.com/ab2855/IS218_GroupCustomer) · [Workflow tests at the verified revision](https://github.com/ab2855/IS218_GroupCustomer/blob/828aaf85f98beb406ec0bf4e5663b62644c10971/test_repair_queue.py) · [Technical review and browser app patches](https://github.com/ab2855/IS218_GroupCustomer/issues/1)
 
 ### Setup and demo
+
+The following CLI setup and review task are retained from the published handoff. The browser app proposed in this change has separate setup in [README.md](README.md); browser checks and personal classmate observations remain pending.
 
 Download or clone the repository, open a terminal in the folder containing `repair_queue.py`, and use Python 3. The command-line version needs no extra packages. Follow the [Integrated Build demo](#run-the-workflow) with a fresh SQLite filename, and use the ID printed when you create the request. Run `python -m unittest -v` to repeat the automated checks.
 
@@ -193,7 +197,7 @@ Download or clone the repository, open a terminal in the folder containing `repa
 
 Maya Chen is the fictional Bench & Bolt customer. This scope assessment uses the agreed stories and the local test results. A live acceptance conversation with the team is pending.
 
-| Agreed story | Evidence from the published command-line version |
+| Agreed story | Historical evidence from the published command-line version |
 | --- | --- |
 | Enter a repair inquiry | Valid input produces a saved ID and Pending review. A blank description is rejected. |
 | Find a saved inquiry | A fresh process finds the same inquiry in the SQLite queue. |
@@ -204,7 +208,7 @@ Maya Chen is the fictional Bench & Bolt customer. This scope assessment uses the
 
 ### Review evidence and team contributions
 
-[Issue #1](https://github.com/ab2855/IS218_GroupCustomer/issues/1) records AI-assisted technical findings and links proposed browser intake and queue patches. The browser patches are available in the issue discussion. The tested main-branch deliverable is the command-line app.
+[Issue #1](https://github.com/ab2855/IS218_GroupCustomer/issues/1) records AI-assisted technical findings and the browser implementation response. At the preserved main revision `ed7eed8`, the published deliverable was the command-line app. This proposed change adds the connected browser form, queue, and detail views while retaining the CLI and its handoff. Publication and remote CI results have not yet been observed.
 
 | Evidence | Current status |
 | --- | --- |
@@ -217,3 +221,23 @@ Maya Chen is the fictional Bench & Bolt customer. This scope assessment uses the
 - **Changed** — Added reproducible setup, a demo task, and a check of each agreed story.
 - **Checked** — Codex reran `python -m unittest -v` on revision `828aaf8`. All four tests passed. Ashlee separately verified request creation and queue listing in the VS Code terminal.
 - **Next** — Record the remaining teammate work and cross-review, then link a real classmate's observation, the resulting fix, and their retry.
+
+## Connected staff app · December 6, 2026
+
+**Changed by Codex at the user's request:** Added the local Flask intake form, saved queue, detail view, valid status actions, confirmation messages, accessible validation errors, responsive styling, local request protection, setup instructions, ignored database/secret files, and a push/PR CI workflow. Browser and CLI both use the same storage and validation functions.
+
+**Checked locally on December 6, before the December 7 integration:** All **15 tests** passed (4 original CLI tests and 11 new HTTP integration tests). Ruff lint and format checks passed. The actual State-pattern comparison passed all 16 pairs. An independent code review found no blocking integration flaw and identified a long-label wrapping gap; the queue heading now wraps unbroken rider labels.
+
+**Verification limits:** The app started with debug mode off on a loopback address. The available browser could not reach that loopback server. Local-file preview navigation was also rejected by the browser's URL security policy. Consequently full live-browser, phone reflow, and physical keyboard checks are not recorded as passed. HTTP tests verify form submission and storage but do not substitute for those browser checks. GitHub publication/CI and personal classmate testing also remain unverified.
+
+**Review response:** Implemented the missing form and completed the pattern comparison in response to issue #1. The issue stays open for publication, team review, and a real classmate retry. Ashlee's separately recorded CLI check is preserved above. No additional personal teammate activity, human usability result, elapsed time, or remote CI success is claimed.
+
+## Integration with updated main · December 7, 2026
+
+**Base preserved:** Main advanced to [ed7eed8](https://github.com/ab2855/IS218_GroupCustomer/commit/ed7eed882f9f164f6e0d72865a63af5d82b34dad) while the browser app was being prepared. This integration retains the new `show ID` command, its Accepted/Completed handoff assertions, and the Integrated Build and Improve and Hand Off evidence above. The CLI and browser detail view use a shared rider handoff so both interfaces communicate the same next step.
+
+**Confirmed personal evidence:** Ashlee's December 7 record says she manually created Rider A's city-bike request for a loose chain in the VS Code terminal and found inquiry #1 as **Pending review**. This is a CLI creation/listing check; it does not establish a browser-form review, a teammate cross-review, or a classmate usability result. Olu's personal implementation/check and both assigned cross-reviews remain pending confirmation.
+
+**Checks and publication:** The December 6 prepared browser implementation passed 15 local tests, Ruff lint/format, and the 16-pair State-pattern comparison. Those results are separate from the earlier four-test published CLI evidence. The integrated branch preserves the updated CLI assertions and adds a cross-interface handoff regression. Codex ran all **16 tests** locally in **20.972 seconds**: 4 CLI tests and 12 HTTP integration tests, including browser-client submission followed by a fresh CLI handoff read. All passed. Ruff lint and format checks passed. The pattern comparison again matched all 16 pairs (3 allowed, 13 rejected; State 33 comparable lines versus table 8). The recorded duration is test runtime, not a classmate task time. The browser implementation is being prepared for a fork branch and pull request; remote publication and GitHub CI are still pending observation.
+
+**Open decisions and review:** The simulated **Needs follow-up** request and proposed deferral remain documented for team/customer review; no agreed decision or implementation of that flag is claimed. The real classmate's uncoached attempt, actual confusion, approximate task time, and retry remain pending in [issue #1](https://github.com/ab2855/IS218_GroupCustomer/issues/1). Phone and keyboard browser checks remain subject to [VERIFICATION.md](VERIFICATION.md).
