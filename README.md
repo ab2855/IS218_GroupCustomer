@@ -42,6 +42,7 @@ The CLI still works without installing packages:
 ```sh
 python repair_queue.py --db review.sqlite3 add "Rider A" city "Loose chain" --preferred-day Friday
 python repair_queue.py --db review.sqlite3 list
+python repair_queue.py --db review.sqlite3 show 1
 ```
 
 ## Checks
@@ -55,7 +56,7 @@ python -m ruff format --check .
 python compare_status_patterns.py
 ```
 
-The suite exercises CLI persistence and validation plus HTTP intake, queue/details, status rules, app restart, request tokens, and HTML escaping. The pattern experiment compares actual State classes against the production transition table for all 16 status pairs. GitHub Actions runs these commands on pushes and pull requests once this change is uploaded; local checks do not establish a GitHub CI result.
+The 16-test suite exercises CLI persistence and validation plus HTTP intake, queue/details, shared rider handoffs, status rules, app restart, request tokens, and HTML escaping. The pattern experiment compares actual State classes against the production transition table for all 16 status pairs. GitHub Actions runs these commands on pushes and pull requests. See [VERIFICATION.md](VERIFICATION.md) for the observed local and fork CI results and remaining browser checks.
 
 ## Classmate review
 

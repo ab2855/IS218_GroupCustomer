@@ -15,3 +15,7 @@ The original record assigned intake to Olu and queue/storage to Ashlee, with rec
 ## Evidence status
 
 This file consolidates the supplied simulated context and recorded scope. It does not claim a new customer interview, approval, or agreement. Real classmate observations belong in [feedback issue #1](https://github.com/ab2855/IS218_GroupCustomer/issues/1).
+
+## Later simulated change request
+
+The published Integrated Build record adds Maya’s simulated request for a Needs follow-up flag, editable while Pending review and read-only afterward. The record proposes deferral for team/customer review; that decision is still pending. This browser integration preserves that discussion and does not implement the flag or claim customer acceptance.
