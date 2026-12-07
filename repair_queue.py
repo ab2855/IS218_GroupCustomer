@@ -92,6 +92,8 @@ def main():
     add.add_argument("problem")
     add.add_argument("--preferred-day", default="")
     commands.add_parser("list", help="Show saved inquiries")
+    details = commands.add_parser("show", help="Show the handoff for one inquiry")
+    details.add_argument("id", type=int)
     status = commands.add_parser("status", help="Update a saved inquiry")
     status.add_argument("id", type=int)
     status.add_argument("new_status", choices=("Accepted", "Declined", "Completed"))
@@ -120,6 +122,25 @@ def main():
                     )
                     if inquiry["preferred_day"]:
                         print(f"  Requested day: {inquiry['preferred_day']}")
+            elif options.command == "show":
+                inquiry = database.execute(
+                    "SELECT * FROM inquiries WHERE id = ?", (options.id,)
+                ).fetchone()
+                if inquiry is None:
+                    raise ValueError("Inquiry ID not found.")
+                next_steps = {
+                    "Pending review": "Shop staff will review the inquiry.",
+                    "Accepted": "Ask shop staff to arrange a repair time.",
+                    "Declined": "Contact shop staff if you have questions.",
+                    "Completed": "Check with shop staff about pickup.",
+                }
+                print(f"Inquiry #{inquiry['id']}: {inquiry['status']}")
+                print(f"Rider: {inquiry['rider_label']}")
+                print(f"Bike: {inquiry['bike_type']}")
+                print(f"Problem: {inquiry['problem']}")
+                if inquiry["preferred_day"]:
+                    print(f"Requested day (preference only): {inquiry['preferred_day']}")
+                print(next_steps[inquiry["status"]])
             else:
                 update_status(database, options.id, options.new_status)
                 print(f"Inquiry #{options.id}: {options.new_status}")
