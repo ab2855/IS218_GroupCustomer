@@ -41,7 +41,7 @@ class StaffQueueTests(unittest.TestCase):
         self.assertEqual(reopened.stdout, queue.stdout)
 
     def test_workflow_persists_across_processes(self):
-        self.assertEqual(self.run_queue("demo").returncode, 0)
+        self.assertEqual(self.run_queue("add", "Rider A", "city", "Loose chain", "--preferred-day", "Friday").returncode, 0)
         pending = self.run_queue("list")
         self.assertEqual(pending.returncode, 0)
         self.assertIn("#1 | Pending review | Rider A | city | Loose chain", pending.stdout)
@@ -53,7 +53,19 @@ class StaffQueueTests(unittest.TestCase):
         self.assertEqual(self.run_queue("list").stdout, pending.stdout)
 
         self.assertEqual(self.run_queue("status", "1", "Accepted").returncode, 0)
+        accepted = self.run_queue("show", "1")
+        self.assertEqual(accepted.returncode, 0, accepted.stderr)
+        self.assertIn("Inquiry #1: Accepted", accepted.stdout)
+        self.assertIn("Requested day (preference only): Friday", accepted.stdout)
+        self.assertIn("Ask shop staff to arrange a repair time.", accepted.stdout)
+
         self.assertEqual(self.run_queue("status", "1", "Completed").returncode, 0)
+        handoff = self.run_queue("show", "1")
+        self.assertEqual(handoff.returncode, 0, handoff.stderr)
+        self.assertIn("Inquiry #1: Completed", handoff.stdout)
+        self.assertIn("Problem: Loose chain", handoff.stdout)
+        self.assertIn("Check with shop staff about pickup.", handoff.stdout)
+        self.assertEqual(self.run_queue("show", "1").stdout, handoff.stdout)
         completed = self.run_queue("list")
         self.assertIn("#1 | Completed | Rider A | city | Loose chain", completed.stdout)
         self.assertEqual(self.run_queue("status", "1", "Accepted").returncode, 1)
