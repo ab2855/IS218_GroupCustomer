@@ -1,8 +1,8 @@
 """SQLite storage and a local command-line prototype for the staff queue."""
 
 import argparse
-from contextlib import closing
 import sqlite3
+from contextlib import closing
 
 BIKE_TYPES = ("city", "road", "other")
 ALLOWED_CHANGES = {
@@ -10,6 +10,12 @@ ALLOWED_CHANGES = {
     "Accepted": {"Completed"},
     "Declined": set(),
     "Completed": set(),
+}
+NEXT_STEPS = {
+    "Pending review": "Shop staff will review the inquiry.",
+    "Accepted": "Ask shop staff to arrange a repair time.",
+    "Declined": "Contact shop staff if you have questions.",
+    "Completed": "Check with shop staff about pickup.",
 }
 
 
@@ -62,6 +68,16 @@ def list_inquiries(database):
     return database.execute("SELECT * FROM inquiries ORDER BY id").fetchall()
 
 
+def get_inquiry(database, inquiry_id):
+    """Load the saved record used by both browser and CLI handoffs."""
+    inquiry = database.execute(
+        "SELECT * FROM inquiries WHERE id = ?", (inquiry_id,)
+    ).fetchone()
+    if inquiry is None:
+        raise ValueError("Inquiry ID not found.")
+    return inquiry
+
+
 def update_status(database, inquiry_id, new_status):
     with database:
         inquiry = database.execute(
@@ -102,12 +118,17 @@ def main():
     try:
         with closing(open_database(options.db)) as database:
             if options.command == "demo":
-                inquiry_id = create_inquiry(database, "Rider A", "city", "Loose chain", "Friday")
+                inquiry_id = create_inquiry(
+                    database, "Rider A", "city", "Loose chain", "Friday"
+                )
                 print(f"Inquiry #{inquiry_id}: Pending review")
             elif options.command == "add":
                 inquiry_id = create_inquiry(
-                    database, options.rider, options.bike_type,
-                    options.problem, options.preferred_day,
+                    database,
+                    options.rider,
+                    options.bike_type,
+                    options.problem,
+                    options.preferred_day,
                 )
                 print(f"Inquiry #{inquiry_id}: Pending review")
             elif options.command == "list":
@@ -123,24 +144,16 @@ def main():
                     if inquiry["preferred_day"]:
                         print(f"  Requested day: {inquiry['preferred_day']}")
             elif options.command == "show":
-                inquiry = database.execute(
-                    "SELECT * FROM inquiries WHERE id = ?", (options.id,)
-                ).fetchone()
-                if inquiry is None:
-                    raise ValueError("Inquiry ID not found.")
-                next_steps = {
-                    "Pending review": "Shop staff will review the inquiry.",
-                    "Accepted": "Ask shop staff to arrange a repair time.",
-                    "Declined": "Contact shop staff if you have questions.",
-                    "Completed": "Check with shop staff about pickup.",
-                }
+                inquiry = get_inquiry(database, options.id)
                 print(f"Inquiry #{inquiry['id']}: {inquiry['status']}")
                 print(f"Rider: {inquiry['rider_label']}")
                 print(f"Bike: {inquiry['bike_type']}")
                 print(f"Problem: {inquiry['problem']}")
                 if inquiry["preferred_day"]:
-                    print(f"Requested day (preference only): {inquiry['preferred_day']}")
-                print(next_steps[inquiry["status"]])
+                    print(
+                        f"Requested day (preference only): {inquiry['preferred_day']}"
+                    )
+                print(NEXT_STEPS[inquiry["status"]])
             else:
                 update_status(database, options.id, options.new_status)
                 print(f"Inquiry #{options.id}: {options.new_status}")

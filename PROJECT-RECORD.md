@@ -227,3 +227,11 @@ This is an AI-assisted browser demo added in response to Ashlee's reported profe
 
 Checked during preparation: node check-web.mjs passed valid intake, blank/unsupported/overlong input rejection, Pending review → Completed rejection, accepted/completed handoff, serialized reload and final-state rejection. Browser and real-reviewer results must be recorded separately. Physical-phone/teammate checks and the existing Needs follow-up decision remain pending.
 
+
+## December 7 — Python customer/owner website integration
+Resolved the overlapping PR #2 changes by retaining the current browser demo and its record, while incorporating the PR's Flask templates, validation, queue, handoff and tests. The merge ancestry retains the PR commit. The new customer/owner extension is AI-assisted work requested by Ashlee; it is not evidence of a completed human cross-review.
+- Added /customer intake and random private receipt links.
+- Added /owner password verification, 30-minute sessions, five-attempt login throttling, CSRF protection and server-enforced owner-only queue/status access.
+- Tested 19 local cases: existing storage/status workflow and browser HTTP tests, customer receipt persistence, wrong owner password, expired session and blocked customer queue access.
+- Ruff check and formatting passed; manual browser use saved a customer request and reached owner sign-in when trying the queue.
+- The GitHub Pages demo uses browser storage and a simulated owner role. The protected Python backend has not been publicly deployed. Hosting connection, production HTTPS/restart checks and real reviewer retry remain pending.

@@ -30,7 +30,9 @@ class StaffQueueTests(unittest.TestCase):
         self.assertIn("Inquiry #1: Pending review", created.stdout)
         queue = self.run_queue("list")
         self.assertEqual(queue.returncode, 0, queue.stderr)
-        self.assertIn("#1 | Pending review | Rider Q | city | Loose chain", queue.stdout)
+        self.assertIn(
+            "#1 | Pending review | Rider Q | city | Loose chain", queue.stdout
+        )
         self.assertIn("Requested day: Friday", queue.stdout)
 
         invalid = self.run_queue("add", "Rider R", "city", " ")
@@ -41,10 +43,17 @@ class StaffQueueTests(unittest.TestCase):
         self.assertEqual(reopened.stdout, queue.stdout)
 
     def test_workflow_persists_across_processes(self):
-        self.assertEqual(self.run_queue("add", "Rider A", "city", "Loose chain", "--preferred-day", "Friday").returncode, 0)
+        self.assertEqual(
+            self.run_queue(
+                "add", "Rider A", "city", "Loose chain", "--preferred-day", "Friday"
+            ).returncode,
+            0,
+        )
         pending = self.run_queue("list")
         self.assertEqual(pending.returncode, 0)
-        self.assertIn("#1 | Pending review | Rider A | city | Loose chain", pending.stdout)
+        self.assertIn(
+            "#1 | Pending review | Rider A | city | Loose chain", pending.stdout
+        )
         self.assertIn("Requested day: Friday", pending.stdout)
 
         rejected = self.run_queue("status", "1", "Completed")
@@ -89,7 +98,9 @@ class StaffQueueTests(unittest.TestCase):
             for bike_type, problem, preferred_day in invalid_inputs:
                 with self.subTest(bike_type=bike_type, length=len(problem)):
                     with self.assertRaises(ValueError):
-                        create_inquiry(database, "Rider B", bike_type, problem, preferred_day)
+                        create_inquiry(
+                            database, "Rider B", bike_type, problem, preferred_day
+                        )
             self.assertEqual(len(list_inquiries(database)), 1)
 
 
