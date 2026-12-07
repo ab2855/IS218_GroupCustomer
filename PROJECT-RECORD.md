@@ -178,3 +178,42 @@ The first attempt to mark the request Completed should be rejected. Use the fina
 | Real classmate | Pending. Ask them to enter a fictional inquiry, find it in the queue, and use the handoff to explain what the rider should do next. Record their actual observations and link the issue or check. |
 
 This revision runs locally from the command line. Codex assisted with the handoff and automated checks. Each teammate records what they personally built or checked.
+
+## Improve and Hand Off
+
+[Runnable local app](repair_queue.py) · [Repository](https://github.com/ab2855/IS218_GroupCustomer) · [Workflow tests at the verified revision](https://github.com/ab2855/IS218_GroupCustomer/blob/828aaf85f98beb406ec0bf4e5663b62644c10971/test_repair_queue.py) · [Technical review and browser app patches](https://github.com/ab2855/IS218_GroupCustomer/issues/1)
+
+### Setup and demo
+
+Download or clone the repository, open a terminal in the folder containing `repair_queue.py`, and use Python 3. The command-line version needs no extra packages. Follow the [Integrated Build demo](#run-the-workflow) with a fresh SQLite filename, and use the ID printed when you create the request. Run `python -m unittest -v` to repeat the automated checks.
+
+**Task for a classmate** — Enter a fictional city-bike request for a loose chain and find its ID in the queue. Try completing it while it is pending. Then accept and complete it. Open the handoff and explain what the rider should do next. Start the program again against the same database and find the completed request. Let the reviewer try without coaching.
+
+### Simulated customer scope check
+
+Maya Chen is the fictional Bench & Bolt customer. This scope assessment uses the agreed stories and the local test results. A live acceptance conversation with the team is pending.
+
+| Agreed story | Evidence from the published command-line version |
+| --- | --- |
+| Enter a repair inquiry | Valid input produces a saved ID and Pending review. A blank description is rejected. |
+| Find a saved inquiry | A fresh process finds the same inquiry in the SQLite queue. |
+| Decide on a repair | Pending review → Completed is rejected without changing the record. Pending review → Accepted → Completed succeeds. Declined is final. |
+| Check the handoff | The details and queue show the saved status. The preferred day is labeled a preference. The completed handoff directs staff to check about pickup. |
+
+**Customer change** — The proposed deferral of the Needs follow-up flag is documented in [Integrated Build](#integrated-build). Team confirmation is pending.
+
+### Review evidence and team contributions
+
+[Issue #1](https://github.com/ab2855/IS218_GroupCustomer/issues/1) records AI-assisted technical findings and links proposed browser intake and queue patches. The browser patches are available in the issue discussion. The tested main-branch deliverable is the command-line app.
+
+| Evidence | Current status |
+| --- | --- |
+| Real classmate's observation | Pending. Record the actual observation and issue link when available. |
+| Fix tied to that observation | Pending the classmate's observation. The saved handoff view is an earlier implementation change and is covered by the workflow test. |
+| Classmate's retry result | Pending. Ask the same reviewer to repeat the same task after the fix. |
+| Ashlee | Chose staff intake with Olu and confirmed the four stories. Owns the queue, storage, and handoff. Codex assisted with implementation and tests. Personal code and test contributions are pending confirmation. |
+| Olu | Chose staff intake and confirmed the stories with Ashlee. Owns the intake form and is assigned to review the queue and handoff. Personal implementation and cross-review are pending confirmation. |
+
+- **Changed** — Added reproducible setup, a demo task, and a check of each agreed story.
+- **Checked** — Codex reran `python -m unittest -v` on revision `828aaf8`. All four tests passed.
+- **Next** — Record each teammate's actual work and cross-review, then link a real classmate's observation, the resulting fix, and their retry.
