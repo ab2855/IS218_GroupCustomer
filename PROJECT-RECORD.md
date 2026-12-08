@@ -208,24 +208,24 @@ Maya Chen is the fictional Bench & Bolt customer. This scope assessment uses the
 
 | Evidence | Current status |
 | --- | --- |
-| Real classmate's observation | Pending. Record the actual observation and issue link when available. |
-| Fix tied to that observation | Pending the classmate's observation. The saved handoff view is an earlier implementation change and is covered by the workflow test. |
-| Classmate's retry result | Pending. Ask the same reviewer to repeat the same task after the fix. |
+| Real classmate's observation | Walkthrough completed. Ashlee reported that the classmate liked the simple design because it made the demo easier to navigate. |
+| Fix tied to that observation | The feedback was positive. A specific issue or resulting fix was not reported. |
+| Classmate's retry result | No retry result reported. |
 | Ashlee | Chose staff intake with Olu and confirmed the four stories. Owns the queue, storage, and handoff. Codex assisted with implementation and tests. Ashlee manually added a city-bike request for Rider A with a loose chain in the VS Code terminal, then verified that inquiry #1 appeared in the queue as **Pending review**. |
 | Olu | Chose staff intake and confirmed the stories with Ashlee. Owns the intake form and is assigned to review the queue and handoff. Personal implementation and cross-review are pending confirmation. |
 
 - **Changed** — Added reproducible setup, a demo task, and a check of each agreed story.
 - **Checked** — Codex reran `python -m unittest -v` on revision `828aaf8`. All four tests passed. Ashlee separately verified request creation and queue listing in the VS Code terminal.
-- **Next** — Record the remaining teammate work and cross-review, then link a real classmate's observation, the resulting fix, and their retry.
+- **Next** — Confirm the team’s decision on the Needs follow-up flag and record any remaining individual contributions or assigned cross-reviews.
 
 
 ## Hosted customer / owner browser demo
 
 Open https://ab2855.github.io/IS218-Portfolio/bench-and-bolt/ . The customer screen accepts fictional requests; the simulated owner screen lists, filters and changes status and displays handoff text. Saved records persist in this browser's local storage after refresh/reopening. They do not sync across devices, and the owner screen is deliberately labeled a simulated role, not an authenticated staff account. Use fictional details only. The original Python/SQLite implementation remains unchanged.
 
-This is an AI-assisted browser demo added in response to Ashlee's reported professor-feedback notes. It does not claim Olu authored a form or completed a teammate review. It extends the demo presentation to include a customer screen; the original staff-intake selection and pending customer-change decision remain in the historical record.
+This is an AI-assisted browser demo added in response to Ashlee's reported professor-feedback notes. It extends the demo presentation to include a customer screen; the original staff-intake selection and pending customer-change decision remain in the historical record.
 
-Checked during preparation: node check-web.mjs passed valid intake, blank/unsupported/overlong input rejection, Pending review → Completed rejection, accepted/completed handoff, serialized reload and final-state rejection. Browser and real-reviewer results must be recorded separately. Physical-phone/teammate checks and the existing Needs follow-up decision remain pending.
+Checked during preparation: node check-web.mjs passed valid intake, blank/unsupported/overlong input rejection, Pending review → Completed rejection, accepted/completed handoff, serialized reload and final-state rejection. Physical-phone testing and the Needs follow-up decision remain pending.
 
 
 ## December 7 — Python customer/owner website integration
@@ -235,3 +235,8 @@ Resolved the overlapping PR #2 changes by retaining the current browser demo and
 - Tested 19 local cases: existing storage/status workflow and browser HTTP tests, customer receipt persistence, wrong owner password, expired session and blocked customer queue access.
 - Ruff check and formatting passed; manual browser use saved a customer request and reached owner sign-in when trying the queue.
 - The GitHub Pages demo uses browser storage and a simulated owner role. The protected Python backend has not been publicly deployed. Hosting connection, production HTTPS/restart checks and real reviewer retry remain pending.
+
+## Classmate walkthrough and team browser check
+
+- **Classmate feedback** — A classmate walked through the browser demo. Ashlee reported that they liked its simplicity because it made the demo easier to navigate.
+- **Team check** — Ashlee and Olu both tested Bench & Bolt in a web browser. Ashlee reported that it worked as they expected. Individual test steps, devices, and assigned cross-reviews were not specified.
