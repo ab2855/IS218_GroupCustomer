@@ -14,10 +14,11 @@
       <span class="brand-mark" aria-hidden="true">B<span>&amp;</span>B</span>
       <span>BENCH &amp; BOLT<small>NEIGHBORHOOD BIKE REPAIR</small></span>
     </a>
-    <nav aria-label="Main navigation"><a href="{{ url_for('customer') }}">Customer screen</a><a href="{{ url_for('queue') }}">Owner screen</a>{% if owner_signed_in() %}
+    <nav aria-label="Main navigation"><a href="{{ url_for('customer') }}">Customer screen</a>{% if owner_signed_in() %}
       <a href="{{ url_for('queue') }}" {% if request.endpoint == 'queue' %}aria-current="page"{% endif %}>Repair queue</a>
       <a class="button button-small" href="{{ url_for('new_inquiry') }}" {% if request.endpoint == 'new_inquiry' %}aria-current="page"{% endif %}>New inquiry</a>
-    <form method="post" action="{{ url_for('owner_logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">Sign out</button></form>{% endif %}</nav>
+    <form method="post" action="{{ url_for('owner_logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">Sign out</button></form>
+    {% else %}<a href="{{ url_for('queue') }}">Owner screen</a>{% endif %}</nav>
   </header>
   <main id="main" tabindex="-1">
     {% with messages = get_flashed_messages() %}{% for message in messages %}
